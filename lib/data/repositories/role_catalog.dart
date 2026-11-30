@@ -1,0 +1,145 @@
+/// Local catalog. TODO: replace with a repository that loads this from the Python API.
+class RoleCatalog {
+  const RoleCatalog._();
+
+  static const List<String> jobTitles = [
+    'Flutter Developer',
+    'Android Developer',
+    'iOS Developer',
+    'React Native Developer',
+    'Frontend Developer',
+    'React Developer',
+    'Angular Developer',
+    'Vue.js Developer',
+    'Backend Developer',
+    'Python Developer',
+    'Node.js Developer',
+    'Java Developer',
+    '.NET Developer',
+    'PHP / Laravel Developer',
+    'Go Developer',
+    'Ruby on Rails Developer',
+    'Full-Stack Developer',
+    'Software Engineer',
+    'DevOps Engineer',
+    'Cloud Engineer',
+    'Site Reliability Engineer (SRE)',
+    'Platform Engineer',
+    'Data Engineer',
+    'Data Analyst',
+    'Data Scientist',
+    'Machine Learning Engineer',
+    'AI Engineer',
+    'MLOps Engineer',
+    'Cybersecurity Engineer',
+    'Penetration Tester',
+    'QA Engineer',
+    'QA Automation Engineer',
+    'Game Developer',
+    'Embedded Systems Engineer',
+    'IoT Engineer',
+    'Blockchain Developer',
+    'Database Administrator',
+    'Desktop Application Developer',
+    'API / Integration Engineer',
+    'Solutions Architect',
+    'Software Architect',
+    'Technical Lead',
+    'Engineering Manager',
+    'Technical Support Engineer',
+  ];
+
+  static const Map<String, List<String>> skillCategories = {
+    'Languages': [
+      'Dart', 'Python', 'JavaScript', 'TypeScript', 'Java', 'Kotlin', 'Swift',
+      'C#', 'C++', 'PHP', 'Go', 'Ruby', 'Rust', 'SQL', 'Solidity',
+    ],
+    'Mobile & Frontend': [
+      'Flutter', 'State Management', 'Android SDK', 'iOS (UIKit/SwiftUI)',
+      'React Native', 'React', 'Angular', 'Vue.js', 'HTML & CSS',
+      'Responsive Design', 'Web Performance',
+    ],
+    'Backend & APIs': [
+      'REST APIs', 'GraphQL', 'Node.js', 'Django', 'FastAPI', 'Laravel',
+      'Spring Boot', '.NET', 'Ruby on Rails', 'Microservices',
+      'Authentication', 'WebSockets',
+    ],
+    'Databases': [
+      'PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Firebase', 'Database Design',
+    ],
+    'Cloud & DevOps': [
+      'Docker', 'Kubernetes', 'AWS', 'Azure', 'GCP', 'CI/CD', 'Linux', 'Git',
+      'Terraform', 'Monitoring',
+    ],
+    'Data & AI': [
+      'Machine Learning', 'Deep Learning', 'NLP', 'Computer Vision', 'Pandas',
+      'TensorFlow', 'PyTorch', 'Data Visualization', 'ETL Pipelines', 'MLOps',
+    ],
+    'Quality & Security': [
+      'Unit Testing', 'Test Automation', 'Manual Testing',
+      'Cybersecurity Basics', 'Penetration Testing', 'Code Review',
+    ],
+    'Embedded, Games & Web3': [
+      'Embedded C', 'IoT Protocols', 'Unity', 'Unreal Engine', 'Game Physics',
+      'Blockchain Basics', 'Smart Contracts',
+    ],
+    'Practices & Soft skills': [
+      'System Design', 'Data Structures & Algorithms', 'Software Architecture',
+      'Agile / Scrum', 'Communication', 'Teamwork', 'Problem Solving',
+      'Leadership', 'Mentoring', 'Technical Documentation',
+    ],
+  };
+
+  static const Map<String, List<String>> suggestedSkills = {
+    'Flutter Developer': ['Dart', 'Flutter', 'State Management', 'REST APIs', 'Git'],
+    'Android Developer': ['Kotlin', 'Android SDK', 'REST APIs', 'Unit Testing', 'Git'],
+    'iOS Developer': ['Swift', 'iOS (UIKit/SwiftUI)', 'REST APIs', 'Unit Testing', 'Git'],
+    'React Native Developer': ['JavaScript', 'React Native', 'State Management', 'REST APIs', 'Git'],
+    'Frontend Developer': ['JavaScript', 'HTML & CSS', 'React', 'Responsive Design', 'Git'],
+    'React Developer': ['JavaScript', 'TypeScript', 'React', 'State Management', 'Unit Testing'],
+    'Angular Developer': ['TypeScript', 'Angular', 'REST APIs', 'Unit Testing', 'Git'],
+    'Vue.js Developer': ['JavaScript', 'Vue.js', 'HTML & CSS', 'REST APIs', 'Git'],
+    'Backend Developer': ['REST APIs', 'SQL', 'Authentication', 'Docker', 'Git'],
+    'Python Developer': ['Python', 'FastAPI', 'SQL', 'REST APIs', 'Git'],
+    'Node.js Developer': ['JavaScript', 'Node.js', 'REST APIs', 'MongoDB', 'Git'],
+    'Java Developer': ['Java', 'Spring Boot', 'SQL', 'REST APIs', 'Unit Testing'],
+    '.NET Developer': ['C#', '.NET', 'SQL', 'REST APIs', 'Unit Testing'],
+    'PHP / Laravel Developer': ['PHP', 'Laravel', 'MySQL', 'REST APIs', 'Git'],
+    'Go Developer': ['Go', 'REST APIs', 'Microservices', 'Docker', 'PostgreSQL'],
+    'Ruby on Rails Developer': ['Ruby', 'Ruby on Rails', 'PostgreSQL', 'REST APIs', 'Unit Testing'],
+    'Full-Stack Developer': ['JavaScript', 'React', 'Node.js', 'SQL', 'REST APIs'],
+    'Software Engineer': ['Data Structures & Algorithms', 'System Design', 'Git', 'Unit Testing', 'Problem Solving'],
+    'DevOps Engineer': ['Linux', 'Docker', 'Kubernetes', 'CI/CD', 'AWS'],
+    'Cloud Engineer': ['AWS', 'Azure', 'Terraform', 'Linux', 'Docker'],
+    'Site Reliability Engineer (SRE)': ['Linux', 'Monitoring', 'Kubernetes', 'CI/CD', 'Python'],
+    'Platform Engineer': ['Kubernetes', 'Terraform', 'CI/CD', 'Docker', 'Software Architecture'],
+    'Data Engineer': ['Python', 'SQL', 'ETL Pipelines', 'PostgreSQL', 'Docker'],
+    'Data Analyst': ['SQL', 'Python', 'Pandas', 'Data Visualization', 'Communication'],
+    'Data Scientist': ['Python', 'Pandas', 'Machine Learning', 'SQL', 'Data Visualization'],
+    'Machine Learning Engineer': ['Python', 'Machine Learning', 'TensorFlow', 'PyTorch', 'MLOps'],
+    'AI Engineer': ['Python', 'Deep Learning', 'NLP', 'PyTorch', 'REST APIs'],
+    'MLOps Engineer': ['Python', 'MLOps', 'Docker', 'Kubernetes', 'CI/CD'],
+    'Cybersecurity Engineer': ['Cybersecurity Basics', 'Linux', 'Authentication', 'Monitoring', 'Python'],
+    'Penetration Tester': ['Penetration Testing', 'Cybersecurity Basics', 'Linux', 'Python', 'Technical Documentation'],
+    'QA Engineer': ['Manual Testing', 'Unit Testing', 'SQL', 'Agile / Scrum', 'Communication'],
+    'QA Automation Engineer': ['Test Automation', 'Python', 'CI/CD', 'REST APIs', 'Git'],
+    'Game Developer': ['Unity', 'C#', 'Game Physics', 'Data Structures & Algorithms', 'Git'],
+    'Embedded Systems Engineer': ['Embedded C', 'C++', 'IoT Protocols', 'Linux', 'Unit Testing'],
+    'IoT Engineer': ['IoT Protocols', 'Embedded C', 'Python', 'Cybersecurity Basics', 'AWS'],
+    'Blockchain Developer': ['Solidity', 'Blockchain Basics', 'Smart Contracts', 'JavaScript', 'Cybersecurity Basics'],
+    'Database Administrator': ['SQL', 'PostgreSQL', 'MySQL', 'Database Design', 'Monitoring'],
+    'Desktop Application Developer': ['C#', '.NET', 'C++', 'Unit Testing', 'Git'],
+    'API / Integration Engineer': ['REST APIs', 'GraphQL', 'Authentication', 'Microservices', 'WebSockets'],
+    'Solutions Architect': ['System Design', 'AWS', 'Software Architecture', 'Microservices', 'Communication'],
+    'Software Architect': ['Software Architecture', 'System Design', 'Microservices', 'Code Review', 'Mentoring'],
+    'Technical Lead': ['Software Architecture', 'Code Review', 'Mentoring', 'Agile / Scrum', 'Communication'],
+    'Engineering Manager': ['Leadership', 'Agile / Scrum', 'Communication', 'Mentoring', 'Technical Documentation'],
+    'Technical Support Engineer': ['Linux', 'SQL', 'Communication', 'Problem Solving', 'Technical Documentation'],
+  };
+
+  static final Set<String> allSkills =
+      skillCategories.values.expand((e) => e).toSet();
+
+  static List<String> suggestionsFor(String title) =>
+      suggestedSkills[title] ?? const ['Git', 'Problem Solving'];
+}
