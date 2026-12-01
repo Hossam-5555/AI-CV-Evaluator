@@ -9,7 +9,6 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../data/models/user_profile.dart';
 import '../../../data/repositories/profile_repository.dart';
 import '../../widgets/app_card.dart';
-import '../../widgets/section_header.dart';
 import '../../widgets/state_views.dart';
 import '../../widgets/status_chip.dart';
 
@@ -18,8 +17,18 @@ class ProfileScreen extends GetView<ProfileController> {
 
   @override
   Widget build(BuildContext context) {
+    final localeController = Get.find<LocalController>();
+
     return Scaffold(
+      appBar: AppBar(
+        title: Text('Profile & Settings'.tr),
+        actions: [
+          _SettingsMenu(localeController: localeController),
+          const SizedBox(width: 4),
+        ],
+      ),
       body: SafeArea(
+        top: false,
         child: Obx(() {
           final s = controller.state.value;
           if (s.isLoading) return const LoadingStateView();
@@ -39,6 +48,79 @@ class ProfileScreen extends GetView<ProfileController> {
   }
 }
 
+/// 3-dot menu in the AppBar holding the language and theme options.
+class _SettingsMenu extends StatelessWidget {
+  const _SettingsMenu({required this.localeController});
+
+  final LocalController localeController;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = AppColors.of(context);
+    final styles = AppTextStyles.of(context);
+
+    PopupMenuItem<VoidCallback> option({
+      required String label,
+      required bool selected,
+      required VoidCallback onTap,
+    }) {
+      return PopupMenuItem<VoidCallback>(
+        value: onTap,
+        child: Row(
+          children: [
+            Expanded(child: Text(label, style: styles.bodyMedium)),
+            if (selected)
+              Icon(Icons.check_rounded, size: 18, color: colors.primary),
+          ],
+        ),
+      );
+    }
+
+    PopupMenuItem<VoidCallback> heading(String text) {
+      return PopupMenuItem<VoidCallback>(
+        enabled: false,
+        height: 32,
+        child: Text(
+          text,
+          style: styles.labelMedium.copyWith(color: colors.textMuted),
+        ),
+      );
+    }
+
+    return PopupMenuButton<VoidCallback>(
+      tooltip: 'Settings'.tr,
+      icon: const Icon(Icons.more_vert_rounded),
+      onSelected: (action) => action(),
+      itemBuilder: (_) {
+        final currentLang = localeController.language.languageCode;
+        final currentTheme = localeController.selectedTheme.value;
+
+        return <PopupMenuEntry<VoidCallback>>[
+          heading('Language'.tr),
+          option(
+            label: 'English'.tr,
+            selected: currentLang == 'en',
+            onTap: () => localeController.changeLang('en'),
+          ),
+          option(
+            label: 'العربية'.tr,
+            selected: currentLang == 'ar',
+            onTap: () => localeController.changeLang('ar'),
+          ),
+          const PopupMenuDivider(),
+          heading('Theme'.tr),
+          for (final theme in const ['System', 'Light', 'Dark'])
+            option(
+              label: theme.tr,
+              selected: currentTheme == theme,
+              onTap: () => localeController.changeTheme(theme),
+            ),
+        ];
+      },
+    );
+  }
+}
+
 class _ProfileBody extends GetView<ProfileController> {
   const _ProfileBody({required this.profile});
 
@@ -48,17 +130,16 @@ class _ProfileBody extends GetView<ProfileController> {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     final styles = AppTextStyles.of(context);
-    final localeController = Get.find<LocalController>();
 
     return ResponsiveBuilder(
       builder: (context, constraints, isTablet) {
         final padding = responsivePadding(constraints.maxWidth);
 
-        final userCard = AppCard(
+        final header = AppCard(
           child: Row(
             children: [
               CircleAvatar(
-                radius: 32,
+                radius: 36,
                 backgroundColor: colors.primarySoft,
                 child: Text(
                   profile.name
@@ -66,55 +147,31 @@ class _ProfileBody extends GetView<ProfileController> {
                       .map((e) => e.isNotEmpty ? e[0] : '')
                       .take(2)
                       .join(),
-                  style: styles.headlineMedium.copyWith(
-                    color: colors.primary,
-                  ),
+                  style: styles.headlineMedium.copyWith(color: colors.primary),
                 ),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 16),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            profile.name,
-                            style: styles.headlineMedium,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        StatusChip(
-                          label: profile.tierBadge.tr,
-                          tone: StatusChipTone.primary,
-                        ),
-                      ],
+                    Text(
+                      profile.name,
+                      style: styles.headlineMedium,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 4),
-                    Text(profile.title.tr, style: styles.bodyMedium),
+                    const SizedBox(height: 2),
+                    Text(
+                      profile.title.tr,
+                      style: styles.bodyMedium.copyWith(
+                        color: colors.textSecondary,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
                     const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.verified_rounded,
-                          size: 16,
-                          color: colors.success,
-                        ),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(
-                            overflow: TextOverflow.ellipsis,
-                            'Verified Calibration · @count Benchmarks Logged'
-                                .trParams({
-                              'count': '${profile.benchmarksLogged}',
-                            }),
-                            style: styles.bodySmall.copyWith(
-                              color: colors.success,
-                            ),
-                          ),
-                        ),
-                      ],
+                    StatusChip(
+                      label: profile.tierBadge.tr,
+                      tone: StatusChipTone.primary,
                     ),
                   ],
                 ),
@@ -123,69 +180,45 @@ class _ProfileBody extends GetView<ProfileController> {
           ),
         );
 
-        final appearanceSection = Column(
+        final personalInfo = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Appearance & Locale'.tr,
-              style: styles.headlineSmall,
-            ),
+            Text('Personal Information'.tr, style: styles.headlineSmall),
             const SizedBox(height: 12),
             AppCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Language'.tr, style: styles.labelMedium),
-                  const SizedBox(height: 4),
-                  Text(
-                    'App language and layout direction'.tr,
-                    style: styles.bodySmall,
+                  _InfoRow(
+                    icon: Icons.person_outline_rounded,
+                    label: 'Full name'.tr,
+                    value: profile.name,
                   ),
-                  const SizedBox(height: 10),
-                  GetBuilder<LocalController>(
-                    builder: (c) {
-                      final current = c.language.languageCode;
-                      return Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          _ChoiceChip(
-                            label: 'English'.tr,
-                            selected: current == 'en',
-                            onTap: () => c.changeLang('en'),
-                          ),
-                          _ChoiceChip(
-                            label: 'العربية'.tr,
-                            selected: current == 'ar',
-                            onTap: () => c.changeLang('ar'),
-                          ),
-                        ],
-                      );
-                    },
+                  const Divider(height: 24),
+                  _InfoRow(
+                    icon: Icons.work_outline_rounded,
+                    label: 'Title'.tr,
+                    value: profile.title.tr,
                   ),
-                  const Divider(height: 28),
-                  Text('Theme'.tr, style: styles.labelMedium),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Follow device, light, or dark'.tr,
-                    style: styles.bodySmall,
+                  const Divider(height: 24),
+                  _InfoRow(
+                    icon: Icons.workspace_premium_outlined,
+                    label: 'Tier'.tr,
+                    value: profile.tierBadge.tr,
                   ),
-                  const SizedBox(height: 10),
-                  Obx(() {
-                    final selected = localeController.selectedTheme.value;
-                    return Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final theme in const ['System', 'Light', 'Dark'])
-                          _ChoiceChip(
-                            label: theme.tr,
-                            selected: selected == theme,
-                            onTap: () => localeController.changeTheme(theme),
-                          ),
-                      ],
-                    );
-                  }),
+                  const Divider(height: 24),
+                  _InfoRow(
+                    icon: Icons.email_outlined,
+                    label: 'Email'.tr,
+                    value: 'Hossam@example.com',
+                  ),
+                  const Divider(height: 24),
+                  _InfoRow(
+                    icon: Icons.verified_rounded,
+                    label: 'Calibration'.tr,
+                    value: 'Verified'.tr,
+                    valueColor: colors.success,
+                  ),
                 ],
               ),
             ),
@@ -195,10 +228,7 @@ class _ProfileBody extends GetView<ProfileController> {
         final audioSection = Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'AI Audio & Interview Voice'.tr,
-              style: styles.headlineSmall,
-            ),
+            Text('AI Audio & Interview Voice'.tr, style: styles.headlineSmall),
             const SizedBox(height: 12),
             AppCard(
               child: Column(
@@ -282,41 +312,6 @@ class _ProfileBody extends GetView<ProfileController> {
           ],
         );
 
-        final rigorSection = Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Rigor & Benchmark Sensitivity'.tr,
-              style: styles.headlineSmall,
-            ),
-            const SizedBox(height: 12),
-            AppCard(
-              child: Column(
-                children: [
-                  Obx(
-                    () => _SettingsSwitch(
-                      title: 'Staff+ Tier Grading'.tr,
-                      subtitle:
-                          'Score penalizes unmitigated distributed failure modes.'.tr,
-                      value: controller.staffTierGrading.value,
-                      onChanged: controller.setStaffTierGrading,
-                    ),
-                  ),
-                  const Divider(height: 24),
-                  Obx(
-                    () => _SettingsSwitch(
-                      title: 'Anonymize CV Metadata'.tr,
-                      subtitle: 'Strip name and contact before analysis.'.tr,
-                      value: controller.anonymizeCv.value,
-                      onChanged: controller.setAnonymizeCv,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        );
-
         final logout = TextButton(
           onPressed: controller.logout,
           child: Text(
@@ -331,30 +326,19 @@ class _ProfileBody extends GetView<ProfileController> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SectionHeader(
-                  title: 'Profile & Settings'.tr,
-                  subtitle: 'Engineering calibration & AI audio'.tr,
-                ),
-                const SizedBox(height: 20),
-                userCard,
+                header,
                 const SizedBox(height: 24),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Column(
-                        children: [
-                          appearanceSection,
-                          const SizedBox(height: 24),
-                          audioSection,
-                        ],
-                      ),
-                    ),
+                    Expanded(child: personalInfo),
                     const SizedBox(width: 20),
                     Expanded(
                       child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          rigorSection,
+                          audioSection,
+
                           const SizedBox(height: 16),
                           logout,
                         ],
@@ -370,18 +354,11 @@ class _ProfileBody extends GetView<ProfileController> {
         return ListView(
           padding: padding,
           children: [
-            SectionHeader(
-              title: 'Profile & Settings'.tr,
-              subtitle: 'Engineering calibration & AI audio'.tr,
-            ),
-            const SizedBox(height: 20),
-            userCard,
+            header,
             const SizedBox(height: 24),
-            appearanceSection,
+            personalInfo,
             const SizedBox(height: 24),
             audioSection,
-            const SizedBox(height: 24),
-            rigorSection,
             const SizedBox(height: 16),
             logout,
             const SizedBox(height: 80),
@@ -392,44 +369,53 @@ class _ProfileBody extends GetView<ProfileController> {
   }
 }
 
-class _ChoiceChip extends StatelessWidget {
-  const _ChoiceChip({
+class _InfoRow extends StatelessWidget {
+  const _InfoRow({
+    required this.icon,
     required this.label,
-    required this.selected,
-    required this.onTap,
+    required this.value,
+    this.valueColor,
   });
 
+  final IconData icon;
   final String label;
-  final bool selected;
-  final VoidCallback onTap;
+  final String value;
+  final Color? valueColor;
 
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     final styles = AppTextStyles.of(context);
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(20),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: 14,
-          vertical: 10,
+    return Row(
+      children: [
+        Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            color: colors.primarySoft,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Icon(icon, size: 18, color: colors.primary),
         ),
-        decoration: BoxDecoration(
-          color: selected ? colors.primarySoft : colors.cardElevated,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: selected ? colors.primary : colors.border,
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: styles.bodySmall.copyWith(color: colors.textMuted),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                value,
+                style: styles.titleMedium.copyWith(color: valueColor),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
           ),
         ),
-        child: Text(
-          label,
-          style: styles.labelMedium.copyWith(
-            color: selected ? colors.primary : colors.textSecondary,
-          ),
-        ),
-      ),
+      ],
     );
   }
 }

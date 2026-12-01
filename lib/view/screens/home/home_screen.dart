@@ -239,6 +239,11 @@ class _CandidateHeroCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsetsDirectional.all(16),
       decoration: BoxDecoration(
+        // image: DecorationImage(fit: BoxFit.cover,
+        //   image: NetworkImage(
+        //     "https://www.cshp.org/resource/resmgr/Images/Stock_Photos/CV-review-image.jpg",
+        //   ),
+        // ),
         borderRadius: BorderRadius.circular(22),
         gradient: LinearGradient(
           begin: AlignmentDirectional.topStart,
@@ -296,7 +301,7 @@ class _CandidateHeroCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: Colors.white.withAlpha(24),
+              color: Colors.black.withAlpha(24),
               borderRadius: BorderRadius.circular(18),
             ),
             child: Theme(
@@ -306,7 +311,8 @@ class _CandidateHeroCard extends StatelessWidget {
                   displayColor: Colors.white,
                 ),
               ),
-              child: ScoreRing(progressColor: Colors.greenAccent,
+              child: ScoreRing(
+                progressColor: Colors.white,
                 percent: cv.profileStrengthScore.toDouble(),
                 label: 'CV Score'.tr,
                 size: 100,

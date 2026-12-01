@@ -44,7 +44,7 @@ class HomeController extends GetxController {
   void loadMockCvAnalysis() {
     cvAnalysis.value = CvAnalysisModel.fromJson({
       "personal_information": {
-        "full_name": "أحمد محمود الشافعي",
+        "full_name": "Hossam yasser El_monged",
         "email": "ahmed.elshafei@dev.io",
         "phone": "+20 100 555 0192",
         "location": "Cairo, Egypt",
