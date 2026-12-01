@@ -82,10 +82,7 @@ class _CvDashboardBodyState extends State<_CvDashboardBody> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   // 1. شريط علوي مضغوط + زر رفع CV جديد
-                  _TopHeaderBar(
-                    cv: cv,
-                    onNewAnalysis: controller.openRoleSetup,
-                  ),
+                  _TopHeaderBar(cv: cv, onNewAnalysis: controller.opensheet),
                   const SizedBox(height: 12),
 
                   // 2. بطاقة ملخص المرشح + ScoreRing
@@ -203,7 +200,7 @@ class _TopHeaderBar extends StatelessWidget {
             color: colors.primary,
           ),
           label: Text(
-            'Update CV'.tr,
+            'Upload CV'.tr,
             style: styles.labelMedium.copyWith(
               color: colors.primary,
               fontWeight: FontWeight.w600,

@@ -88,9 +88,11 @@ class _SettingsMenu extends StatelessWidget {
     }
 
     return PopupMenuButton<VoidCallback>(
+      borderRadius: BorderRadius.circular(20),
       tooltip: 'Settings'.tr,
       icon: const Icon(Icons.more_vert_rounded),
       onSelected: (action) => action(),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       itemBuilder: (_) {
         final currentLang = localeController.language.languageCode;
         final currentTheme = localeController.selectedTheme.value;

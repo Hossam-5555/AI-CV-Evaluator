@@ -1,4 +1,7 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:final1/data/models/cvmodel.dart';
+import 'package:final1/view/widgets/homescreen/buttomshet.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../core/routes/app_routes.dart';
@@ -10,7 +13,22 @@ class HomeController extends GetxController {
     : _repository = repository ?? HomeRepository();
 
   final HomeRepository _repository;
+/// يفتح الـ bottom sheet، ويرجّع الـ PDF اللي المستخدم اختاره (أو null لو لغى).
+Future<void> opensheet() async {
+  final file = await showModalBottomSheet<PlatformFile>(
+    context: Get.context!,
+    showDragHandle: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (_) =>  CvUploadSheet(),
+  );
 
+  if (file == null) return;
+
+  // TODO: احفظ الملف في الـ controller بتاعك، مثلاً:
+  // Get.find<RoleController>().setCv(file);
+}
   final state = const ViewState<HomeDashboard>.loading().obs;
 
   @override
